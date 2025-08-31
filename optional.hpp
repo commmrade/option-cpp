@@ -48,6 +48,7 @@ public:
 
 
     option& operator=(const option& rhs) { // TODO: copy and swap?
+        reset();
         if (rhs.m_has_value) {
             construct(*reinterpret_cast<const T*>(&rhs.m_storage));
         }
