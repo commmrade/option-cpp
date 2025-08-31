@@ -46,7 +46,7 @@ public:
         }
     }
 
-
+    // TODO: exception guarantee
     option& operator=(const option& rhs) { // TODO: copy and swap?
         reset();
         if (rhs.m_has_value) {
@@ -55,6 +55,7 @@ public:
         return *this;
     }
 
+    // TODO: exception guarantee
     option(option&& rhs) noexcept {
         if (rhs.m_has_value) {
             construct(std::move(*reinterpret_cast<T*>(&rhs.m_storage)));
